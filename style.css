@@ -1,0 +1,232 @@
+/*
+  Global stylesheet for the NVIDIA research report website.
+
+  The design aims for a clean, modern look with a flexible layout
+  that works on desktop and mobile screens. Variables define the
+  colour palette and typography, which can be adjusted easily
+  throughout the site.
+*/
+
+/* Root variables for colours and typography */
+:root {
+  --primary: #0066cc;
+  --primary-dark: #004999;
+  --secondary: #00bfa6;
+  --light-bg: #f7f9fc;
+  --dark-bg: #0a192f;
+  --text-colour: #1f2937;
+  --muted-colour: #6b7280;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --border-radius: 8px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Reset some basic elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--light-bg);
+  color: var(--text-colour);
+  line-height: 1.6;
+}
+
+/* Navigation bar styling */
+.navbar {
+  width: 100%;
+  background-color: var(--dark-bg);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.navbar .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar .nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+  color: #fff;
+}
+
+.navbar .nav-links a.active::after,
+.navbar .nav-links a:hover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--secondary);
+}
+
+/* Hero section on the home page */
+.hero {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 4rem 2rem 6rem;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  color: #e2e8f0;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.stat {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius);
+  padding: 1rem 1.5rem;
+  min-width: 120px;
+}
+
+.stat .number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: block;
+}
+
+.stat .label {
+  font-size: 0.8rem;
+  color: #d1d5db;
+}
+
+/* Generic container for pages */
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1, h2 {
+  margin-bottom: 1rem;
+  color: var(--dark-bg);
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+/* Cards used on Key Findings and other pages */
+.findings-container,
+.analysis-grid,
+.financials-grid,
+.recommendations-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-colour);
+}
+
+.card em {
+  font-style: italic;
+  color: var(--muted-colour);
+  font-size: 0.85rem;
+}
+
+/* Tables for financials */
+.financial-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.financial-table th,
+.financial-table td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--card-border);
+  text-align: left;
+}
+
+.financial-table th {
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.financial-table tbody tr:nth-child(even) {
+  background-color: #f1f5f9;
+}
+
+/* Footer styling */
+footer {
+  background-color: var(--dark-bg);
+  color: #94a3b8;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.85rem;
+  margin-top: 3rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+  .navbar .nav-links {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
